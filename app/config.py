@@ -81,6 +81,7 @@ class Settings:
             if not turso_url or not os.getenv("TURSO_AUTH_TOKEN"):
                 raise ValueError("Turso credentials are missing")
 
+            turso_url = turso_url.strip().removeprefix("libsql://")
             raw_db_url = f"sqlite+libsql://{turso_url}?secure=true"
         else:
             raw_db_url = os.getenv("DATABASE_URL", "")
