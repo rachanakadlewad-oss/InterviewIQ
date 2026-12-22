@@ -74,7 +74,17 @@ class Settings:
         if not data_path.is_absolute():
             data_path = (BASE_DIR / data_path).resolve()
 
-        raw_db_url = os.getenv("DATABASE_URL", "")
+        turso_url = os.getenv("TURSO_DATABASE_URL", "")
+        use_turso = _b("USE_TURSO", False)
+
+        if use_turso:
+            if not turso_url or not os.getenv("TURSO_AUTH_TOKEN"):
+                raise ValueError("Turso credentials are missing")
+
+            turso_url = turso_url.strip().removeprefix("libsql://")
+            raw_db_url = f"sqlite+libsql://{turso_url}?secure=true"
+        else:
+            raw_db_url = os.getenv("DATABASE_URL", "")
         if raw_db_url:
             if raw_db_url.startswith("sqlite:///./"):
                 rel = raw_db_url[len("sqlite:///./"):]

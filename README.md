@@ -1,4 +1,11 @@
 # InterviewIQ - Agentic AI End-to-End Hiring Pipeline
+## 🚀 Live Demo
+
+Experience InterviewIQ — an AI-powered recruitment and interview platform.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Launch%20InterviewIQ-2EA44F?style=for-the-badge&logo=streamlit&logoColor=white)](https://interviewiq-smart-hiring.streamlit.app)
+
+🔗 **Live Application:** https://interviewiq-smart-hiring.streamlit.app
 
 JD -> resume shortlist -> auto-scheduling -> **identity gate** -> adaptive spoken AI interview -> combined recommendation (human decides).
 Three LLM agents (Recruitment, Interviewer, Assessment) coordinated by a **deterministic LangGraph supervisor**.

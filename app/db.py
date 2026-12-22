@@ -1,4 +1,5 @@
 """SQLAlchemy 2.x models + session helpers (SQLite / PostgreSQL)."""
+import os
 import json
 from datetime import datetime, timezone
 from typing import Optional
@@ -188,11 +189,19 @@ def init_db(url: str):
     if url.startswith("sqlite:///") and ":memory:" not in url:
         from pathlib import Path
         Path(url.replace("sqlite:///", "", 1)).parent.mkdir(parents=True, exist_ok=True)
-    _engine = create_engine(url, **kwargs)
+    if url.startswith("sqlite+libsql://"):
+        _engine = create_engine(
+        url,
+        connect_args={
+            "auth_token": os.environ["TURSO_AUTH_TOKEN"]
+        }
+    )
+    else:
+        _engine = create_engine(url, **kwargs)
     Base.metadata.create_all(_engine)
 
     # Safe migration for existing SQLite database
-    if url.startswith("sqlite") and ":memory:" not in url:
+    if url.startswith("sqlite:///") and ":memory:" not in url:
         try:
             with _engine.connect() as conn:
                 # 1. users table migrations
